@@ -1,0 +1,181 @@
+/*
+ * Ember for MarkEdit - Light / Dark
+ * Requires MarkEdit v1.38.0+.
+ *
+ * Palette observed in Xcode 27.2 (27B52), Appearance > Ember.
+ * Unofficial adaptation, not affiliated with Apple.
+ * Uses solid backgrounds instead of Xcode's gradients.
+ * Markdown and popup/search styling are MarkEdit-specific adaptations.
+ * General symbols use project colors; standard/constant names use other-member colors.
+ * Preserves MarkEdit's font family, size, spacing and Markdown formatting.
+ */
+
+@media (prefers-color-scheme: light) {
+  .cm-editor {
+    --ember-background: #fff1ea;
+    --ember-text: #312522;
+    --ember-comment: #796a64;
+    --ember-keyword: #c52a1c;
+    --ember-string: #644aeb;
+    --ember-number: #275eeb;
+    --ember-link: #0047bc;
+    --ember-preprocessor: #af4c1b;
+    --ember-type-definition: #a45619;
+    --ember-member-definition: #843a00;
+    --ember-type: #9a5e18;
+    --ember-member: #7d4000;
+    --ember-other-member: #9a1500;
+    --ember-selection: #b3d7ff;
+    --ember-caret: #007aff;
+    --ember-active-line: #f5e8e3;
+    --ember-invisibles: #b6a59e;
+    --ember-inserted: #008548;
+    --ember-deleted: #c72422;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .cm-editor {
+    --ember-background: #470d03;
+    --ember-text: #f9f1f0;
+    --ember-comment: #d3a998;
+    --ember-keyword: #ff8d7a;
+    --ember-string: #c89ffe;
+    --ember-number: #00d6c7;
+    --ember-link: #5b97e6;
+    --ember-preprocessor: #ff905c;
+    --ember-type-definition: #ff933f;
+    --ember-member-definition: #d47d3c;
+    --ember-type: #ff9800;
+    --ember-member: #cb833c;
+    --ember-other-member: #f0623d;
+    --ember-selection: #3f638b;
+    --ember-caret: #007aff;
+    --ember-active-line: #4b2713;
+    --ember-invisibles: #96786c;
+    --ember-inserted: #00de75;
+    --ember-deleted: #ff8c7f;
+  }
+}
+
+.cm-editor {
+  --markedit-editor-color: var(--ember-text);
+  --markedit-editor-background-color: var(--ember-background);
+  --markedit-caret-color: var(--ember-caret);
+  --markedit-selection-background-color: var(--ember-selection);
+  --markedit-selection-match-color: var(--ember-text);
+  --markedit-selection-match-background-color: var(--ember-selection);
+  --markedit-search-match-color: var(--ember-text);
+  --markedit-search-match-background-color: var(--ember-active-line);
+  --markedit-search-match-outline: 1px solid var(--ember-keyword);
+  --markedit-search-match-selected-color: var(--ember-text);
+  --markedit-search-match-selected-background-color: var(--ember-selection);
+  --markedit-search-match-selected-box-shadow: none;
+  --markedit-bracket-match-color: var(--ember-text);
+  --markedit-bracket-match-background-color: var(--ember-active-line);
+  --markedit-bracket-match-outline: 1px solid var(--ember-keyword);
+  --markedit-bracket-match-box-shadow: none;
+  --markedit-gutter-color: var(--ember-comment);
+  --markedit-gutter-background-color: var(--ember-background);
+  --markedit-gutter-active-color: var(--ember-text);
+  --markedit-gutter-active-background-color: var(--ember-active-line);
+  --markedit-fold-color: var(--ember-comment);
+  --markedit-fold-placeholder-background-color: transparent;
+  --markedit-invisibles-color: var(--ember-invisibles);
+  --markedit-invisibles-selected-color: var(--ember-text);
+  --markedit-line-active-background-color: var(--ember-active-line);
+  --markedit-line-active-box-shadow: none;
+  --markedit-completion-background: var(--ember-background);
+  --markedit-completion-border-color: var(--ember-invisibles);
+  --markedit-completion-selected-color: var(--ember-text);
+  --markedit-completion-selected-background: var(--ember-active-line);
+  --markedit-completion-match-color: var(--ember-keyword);
+  --markedit-completion-match-text-shadow: none;
+  --markedit-preview-button-color: var(--ember-comment);
+  --markedit-preview-button-hover-background-color: var(--ember-active-line);
+
+  --markedit-markdown-heading-color: var(--ember-keyword);
+  --markedit-markdown-heading-text-shadow: none;
+  --markedit-markdown-quote-color: var(--ember-comment);
+  --markedit-markdown-quote-text-shadow: none;
+  --markedit-markdown-bold-color: var(--ember-text);
+  --markedit-markdown-bold-text-shadow: none;
+  --markedit-markdown-italic-color: var(--ember-text);
+  --markedit-markdown-italic-text-shadow: none;
+  --markedit-markdown-link-color: var(--ember-link);
+  --markedit-markdown-link-text-shadow: none;
+  --markedit-markdown-link-destination-color: var(--ember-link);
+  --markedit-markdown-inline-code-color: var(--ember-string);
+  --markedit-markdown-inline-code-text-shadow: none;
+  --markedit-markdown-inline-code-background-color: var(--ember-active-line);
+  --markedit-markdown-divider-color: var(--ember-invisibles);
+  --markedit-markdown-divider-text-shadow: none;
+  --markedit-markdown-code-info-color: var(--ember-comment);
+  --markedit-markdown-code-info-text-shadow: none;
+  --markedit-markdown-marker-color: var(--ember-comment);
+  --markedit-markdown-marker-text-shadow: none;
+  --markedit-markdown-task-marker-color: var(--ember-keyword);
+  --markedit-markdown-code-block-background-color: transparent;
+  --markedit-markdown-frontmatter-background-color: transparent;
+  --markedit-markdown-table-background-color: transparent;
+
+  --markedit-syntax-name-color: var(--ember-member);
+  --markedit-syntax-name-text-shadow: none;
+  --markedit-syntax-name-definition-color: var(--ember-member-definition);
+  --markedit-syntax-literal-color: var(--ember-number);
+  --markedit-syntax-literal-text-shadow: none;
+  --markedit-syntax-meta-color: var(--ember-preprocessor);
+  --markedit-syntax-meta-text-shadow: none;
+  --markedit-syntax-meta-font-style: normal;
+  --markedit-syntax-processing-instruction-color: var(--ember-preprocessor);
+  --markedit-syntax-comment-color: var(--ember-comment);
+  --markedit-syntax-comment-text-shadow: none;
+  --markedit-syntax-keyword-color: var(--ember-keyword);
+  --markedit-syntax-keyword-text-shadow: none;
+  --markedit-syntax-self-color: var(--ember-keyword);
+  --markedit-syntax-null-color: var(--ember-keyword);
+  --markedit-syntax-unit-color: var(--ember-number);
+  --markedit-syntax-operator-color: var(--ember-text);
+  --markedit-syntax-operator-text-shadow: none;
+  --markedit-syntax-keyword-operator-color: var(--ember-keyword);
+  --markedit-syntax-punctuation-color: var(--ember-text);
+  --markedit-syntax-punctuation-text-shadow: none;
+  --markedit-syntax-string-color: var(--ember-string);
+  --markedit-syntax-string-text-shadow: none;
+  --markedit-syntax-string-special-color: var(--ember-string);
+  --markedit-syntax-character-color: var(--ember-number);
+  --markedit-syntax-regular-expression-color: var(--ember-string);
+  --markedit-syntax-escape-color: var(--ember-string);
+  --markedit-syntax-url-color: var(--ember-link);
+  --markedit-syntax-atom-color: var(--ember-keyword);
+  --markedit-syntax-boolean-color: var(--ember-keyword);
+  --markedit-syntax-number-color: var(--ember-number);
+  --markedit-syntax-variable-color: var(--ember-member);
+  --markedit-syntax-variable-definition-color: var(--ember-member-definition);
+  --markedit-syntax-property-color: var(--ember-member);
+  --markedit-syntax-property-definition-color: var(--ember-member-definition);
+  --markedit-syntax-type-color: var(--ember-type);
+  --markedit-syntax-type-definition-color: var(--ember-type-definition);
+  --markedit-syntax-class-color: var(--ember-type);
+  --markedit-syntax-namespace-color: var(--ember-type);
+  --markedit-syntax-attribute-color: var(--ember-keyword);
+  --markedit-syntax-annotation-color: var(--ember-keyword);
+  --markedit-syntax-tag-color: var(--ember-type);
+  --markedit-syntax-label-color: var(--ember-member);
+  --markedit-syntax-constant-color: var(--ember-other-member);
+  --markedit-syntax-function-color: var(--ember-member);
+  --markedit-syntax-function-property-color: var(--ember-member);
+  --markedit-syntax-macro-color: var(--ember-preprocessor);
+  --markedit-syntax-variable-special-color: var(--ember-member);
+  --markedit-syntax-inserted-color: var(--ember-inserted);
+  --markedit-syntax-inserted-background-color: transparent;
+  --markedit-syntax-inserted-text-shadow: none;
+  --markedit-syntax-deleted-color: var(--ember-deleted);
+  --markedit-syntax-deleted-background-color: transparent;
+  --markedit-syntax-deleted-text-shadow: none;
+  --markedit-syntax-changed-color: var(--ember-preprocessor);
+  --markedit-syntax-changed-text-shadow: none;
+  --markedit-syntax-invalid-color: var(--ember-deleted);
+  --markedit-syntax-invalid-border-bottom: 1px dotted var(--ember-deleted);
+  --markedit-syntax-invalid-text-shadow: none;
+}
