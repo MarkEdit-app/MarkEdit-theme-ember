@@ -26,6 +26,7 @@
     --ember-member: #7d4000;
     --ember-other-member: #9a1500;
     --ember-selection: #b3d7ff;
+    --ember-selection-match: rgba(255, 176, 0, 0.3);
     --ember-caret: #007aff;
     --ember-active-line: #f5e8e3;
     --ember-inline-code-background: rgba(188, 181, 187, 0.2);
@@ -51,6 +52,7 @@
     --ember-member: #cb833c;
     --ember-other-member: #f0623d;
     --ember-selection: #3f638b;
+    --ember-selection-match: rgba(255, 191, 71, 0.3);
     --ember-caret: #007aff;
     --ember-active-line: #4b2713;
     --ember-inline-code-background: rgba(98, 186, 110, 0.2);
@@ -66,7 +68,7 @@
   --markedit-caret-color: var(--ember-caret);
   --markedit-selection-background-color: var(--ember-selection);
   --markedit-selection-match-color: var(--ember-text);
-  --markedit-selection-match-background-color: var(--ember-selection);
+  --markedit-selection-match-background-color: var(--ember-selection-match);
   --markedit-search-match-color: var(--ember-text);
   --markedit-search-match-background-color: var(--ember-active-line);
   --markedit-search-match-outline: 1px solid var(--ember-keyword);
